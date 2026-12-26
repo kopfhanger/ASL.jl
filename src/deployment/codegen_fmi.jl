@@ -267,7 +267,7 @@ function _fmi2_common_and_me_c_abi()
         return 0;
     }
 
-    ASL_FMI_EXPORT int fmi2GetNominalContinuousStates(void* c, double x_nominal[], size_t nx) {
+    ASL_FMI_EXPORT int fmi2GetNominalsOfContinuousStates(void* c, double x_nominal[], size_t nx) {
         if (!c || !x_nominal || nx != 13) return 3;
         for (size_t i = 0; i < 13; ++i) x_nominal[i] = 1.0;
         return 0;

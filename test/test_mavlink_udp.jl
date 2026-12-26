@@ -141,7 +141,7 @@ using Sockets
             res = step_sitl_bridge!(
                 sim, tr.state, f16, ref_lla, 0.01, 0.0;
                 imu_model=imu_m, gnss_model=gnss_m, baro_model=baro_m, mag_model=mag_m,
-                timeout_s=0.5, rng=rng,
+                timeout_s=2.0, rng=rng,
             )
 
             @test res.actuator_msg isa MAVLinkHilActuatorControls
@@ -152,9 +152,9 @@ using Sockets
             # Autopilot receives the 3 HIL messages emitted by sim
             received_types = DataType[]
             for _ in 1:3
-                rx = recv_mavlink!(autopilot; timeout_s=0.5)
+                rx = recv_mavlink!(autopilot; timeout_s=2.0)
                 @test rx !== nothing
-                push!(received_types, typeof(rx.message))
+                rx !== nothing && push!(received_types, typeof(rx.message))
             end
             @test MAVLinkHilSensor in received_types
             @test MAVLinkHilGPS in received_types

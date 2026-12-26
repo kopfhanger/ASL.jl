@@ -69,6 +69,7 @@ using ASL
                 set_time_fn = Libdl.dlsym(h, :fmi2SetTime)
                 set_x_fn = Libdl.dlsym(h, :fmi2SetContinuousStates)
                 get_x_fn = Libdl.dlsym(h, :fmi2GetContinuousStates)
+                get_nom_fn = Libdl.dlsym(h, :fmi2GetNominalsOfContinuousStates)
                 get_dx_fn = Libdl.dlsym(h, :fmi2GetDerivatives)
                 set_real_fn = Libdl.dlsym(h, :fmi2SetReal)
                 get_ev_fn = Libdl.dlsym(h, :fmi2GetEventIndicators)
@@ -95,6 +96,9 @@ using ASL
                 dx_out = zeros(13)
                 @test ccall(get_x_fn, Cint, (Ptr{Cvoid}, Ptr{Cdouble}, Csize_t), c, x_out, 13) == 0
                 @test x_out ≈ x0 atol=1e-12
+                nom_out = zeros(13)
+                @test ccall(get_nom_fn, Cint, (Ptr{Cvoid}, Ptr{Cdouble}, Csize_t), c, nom_out, 13) == 0
+                @test all(==(1.0), nom_out)
                 @test ccall(get_dx_fn, Cint, (Ptr{Cvoid}, Ptr{Cdouble}, Csize_t), c, dx_out, 13) == 0
 
                 # Compare against Julia aircraft_rhs
