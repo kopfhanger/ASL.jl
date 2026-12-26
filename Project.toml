@@ -1,0 +1,54 @@
+name = "ASL"
+uuid = "5ea8bca2-edad-4336-ae77-bcec83cb870f"
+version = "0.1.0-dev"
+
+[deps]
+ControlSystemsBase = "aaaaaaaa-a6ca-5380-bf3e-84a91bcd477e"
+ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
+Interpolations = "a98d9a8b-a2ab-59e6-89dd-64a1c18fca59"
+Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+OrdinaryDiffEqTsit5 = "b1df2697-797e-41e3-8120-5422d3b24e4a"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Rotations = "6038ab10-8711-5258-84ad-4b1120ba62dc"
+Sockets = "6462fe0b-24de-5631-8697-dd941f90decc"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+
+[compat]
+CairoMakie = "0.12, 0.13, 0.14, 0.15"
+ControlSystemsBase = "1.25"
+DifferentiationInterface = "0.6, 0.7"
+ForwardDiff = "1"
+Interpolations = "0.16"
+KernelAbstractions = "0.9, 0.10"
+Makie = "0.21, 0.22, 0.23, 0.24"
+ModelingToolkit = "10, 11"
+OrdinaryDiffEqTsit5 = "2"
+Rotations = "1.7"
+SparseConnectivityTracer = "0.6, 1"
+SparseMatrixColorings = "0.4"
+StaticArrays = "1.9"
+Statistics = "1.10, 1.11"
+julia = "1.10"
+
+[extras]
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[weakdeps]
+DifferentiationInterface = "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+ModelingToolkit = "961ee093-0014-501f-94e3-6117800e7a78"
+SparseConnectivityTracer = "9f842d2f-2579-4b1d-911e-f412cf18a3f5"
+SparseMatrixColorings = "0a514795-09f3-496d-8182-132a7b665d35"
+
+[extensions]
+ASLKernelAbstractionsExt = "KernelAbstractions"
+ASLMakieExt = "Makie"
+ASLModelingToolkitExt = "ModelingToolkit"
+ASLSparseExt = ["DifferentiationInterface", "SparseConnectivityTracer", "SparseMatrixColorings"]
+
+[targets]
+test = ["Test", "CairoMakie"]
